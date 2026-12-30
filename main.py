@@ -25,4 +25,4 @@ def main():
         else:
             print("Choix invalide. Veuillez réessayer.")
     except Exception as e:
-        print(f"Une erreur s'est produite: {e}")
+        print("Une erreur s'est produite: " + str(e))

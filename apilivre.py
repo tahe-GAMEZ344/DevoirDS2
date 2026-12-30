@@ -1,4 +1,6 @@
 
+import json
+
 import requests
 
 url='https://openlibrary.org/search.json'
@@ -8,8 +10,7 @@ def TrouverLivre(ter="dune"):
         parms={'title': ter, 'author': '', 'limit': 5}
         response=requests.get(url, params=parms, timeout=5)
         if response.status_code == 200:
-            livre_info=response.json()["results"][0]
-            print("Titre:" + livre_info['title'])
+            print("Titre:" + response.json()['docs'][0]['title'])
         else:
             print("erreur lors de la requete:", response.status_code)
     except requests.exceptions.ConnectionError:
@@ -18,17 +19,17 @@ def TrouverLivre(ter="dune"):
     except requests.exceptions.Timeout:
         print("erreur lors de la requete:", response.status_code)
         return None
-    except requests.exceptions.HTTPError:
-        print("erreur lors de la requete:", response.status_code)
-        return None
-    livre = []
-    for livre in response.json()["docs"]:
+    livre_info=response.json()
+    livre = [livre_info]
+    for i in response.json()["docs"]:
         livre_info = {
-            'title': livre.get('title', 'N/A'),
-            'author': livre.get('author_name', ['N/A']),
-            'year': livre.get('first_publish_year', 'N/A')
+            'title': i.get('title', 'N/A'),
+            'author': i.get('author_name', ['N/A']),
+            'year': i.get('first_publish_year', 0)
         }
         livre.append(livre_info)
     return livre
 
+if __name__ == "__main__":
+    print(TrouverLivre("dune"))
 
