@@ -5,22 +5,25 @@ import requests
 
 url='https://openlibrary.org/search.json'
 
-def TrouverLivre(ter="dune"):
+def TrouverLivre(tit):
+        
+        
     try:
-        parms={'title': ter, 'author': '', 'limit': 5}
+        parms={'title':tit , 'limit': 5}
         response=requests.get(url, params=parms, timeout=5)
         if response.status_code == 200:
-            print("Titre:" + response.json()['docs'][0]['title'])
+            print(response.json()['docs'][0])
+            print("\n")
         else:
-            print("erreur lors de la requete:", response.status_code)
+            print("erreur lors de la requete else:", response.status_code)
     except requests.exceptions.ConnectionError:
-        print("erreur lors de la requete:", response.status_code)
-        return None
+        print("erreur lors de la requete ConnectionError: le serveur est injoignable ou le nom de domaine est incorrect")
+        return []
     except requests.exceptions.Timeout:
-        print("erreur lors de la requete:", response.status_code)
-        return None
+        print("erreur lors de la requete Timeout: la requete a depasse le temps limite")
+        return []
     livre_info=response.json()
-    livre = [livre_info]
+    livre = []
     for i in response.json()["docs"]:
         livre_info = {
             'title': i.get('title', 'N/A'),
@@ -29,7 +32,4 @@ def TrouverLivre(ter="dune"):
         }
         livre.append(livre_info)
     return livre
-
-if __name__ == "__main__":
-    print(TrouverLivre("dune"))
 

@@ -1,21 +1,12 @@
-
-    [
-  {
-    "title": "Dune Messiah",
-    "author_name": [
-      "Frank Herbert"
-    ],
-    "first_publish_year": 1969,
-    "cover_i": 11481355,
-    "key": "/works/OL893415W"
-  },
-  {
-    "title": "Children of Dune",
-    "author_name": [
-      "Frank Herbert"
-    ],
-    "first_publish_year": 1976,
-    "cover_i": 11481356,
-    "key": "/works/OL893416W"
-  }
+[
+    {
+        "title": "dune",
+        "author": "",
+        "year": 1965
+    },
+    {
+        "title": "GTA6",
+        "author": "Tahe Agrebi",
+        "year": 2026
+    }
 ]
